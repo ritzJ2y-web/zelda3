@@ -1,0 +1,18 @@
+EE_BIN = build/zelda3.elf
+
+EE_INCS = -I. -Isrc -I$(PS2SDK)/ports/include/SDL2 -I$(PS2SDK)/ports/include
+EE_CFLAGS = -O2 -G0 -Wall -D_EE -DPLATFORM_PS2
+
+SRCS := $(wildcard src/*.c) $(wildcard snes/*.c)
+EE_OBJS := $(SRCS:.c=.o)
+
+EE_LIBS = -L$(PS2SDK)/ports/lib -lSDL2 -ldebug -lpatches -lpad -laudsrv -lgskit -ldmakit -lm -lc
+
+all: $(EE_BIN)
+
+$(EE_BIN): $(EE_OBJS)
+	@mkdir -p build
+	$(EE_CC) $(EE_CFLAGS) -o $@ $(EE_OBJS) $(EE_LDFLAGS) $(EE_LIBS)
+
+include $(PS2SDK)/samples/Makefile.pref
+include $(PS2SDK)/samples/Makefile.eeglobal
