@@ -6,7 +6,7 @@ EE_CFLAGS = -O2 -G0 -Wall -D_EE -DPLATFORM_PS2
 SRCS := $(wildcard src/*.c) $(wildcard snes/*.c)
 EE_OBJS := $(SRCS:.c=.o)
 
-EE_LIBS = -L$(PS2SDK)/ports/lib -lSDL2 -ldebug -lpatches -lpad -laudsrv -lgskit -ldmakit -lm -lc
+EE_LIBS = -L$(PS2SDK)/ports/lib -L$(PS2DEV)/gsKit/lib -lSDL2 -ldebug -lpatches -lpad -laudsrv -lgskit -ldmakit -lm -lc
 
 all: $(EE_BIN)
 
