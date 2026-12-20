@@ -4,9 +4,10 @@ EE_INCS = -I. -Isrc -I$(PS2SDK)/ports/include/SDL2 -I$(PS2SDK)/ports/include
 EE_CFLAGS = -O2 -G0 -Wall -D_EE -DPLATFORM_PS2
 
 SRCS := $(wildcard src/*.c) $(wildcard snes/*.c)
+SRCS := $(filter-out src/opengl.c src/glsl_shader.c, $(SRCS))
 EE_OBJS := $(SRCS:.c=.o)
 
-EE_LIBS = -L$(PS2SDK)/ports/lib -L$(PS2DEV)/gsKit/lib -lSDL2 -ldebug -lpatches -lpad -laudsrv -lgskit -ldmakit -lm -lc
+EE_LIBS = -L$(PS2SDK)/ports/lib -L$(PS2DEV)/gsKit/lib -lSDL2 -lps2_drivers -lmtap -ldebug -lpatches -lpad -laudsrv -lgskit -ldmakit -lm -lc
 
 all: $(EE_BIN)
 
